@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Barlow_Condensed, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -34,7 +35,10 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${barlow.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="ambient min-h-full flex flex-col">{children}</body>
+      <body className="ambient min-h-full flex flex-col">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
